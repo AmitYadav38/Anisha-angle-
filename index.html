@@ -1,231 +1,907 @@
-
+ 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>I Love You Sweety ❤️</title>
+<title>For My Angel Anisha 💗</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #240016, #8e174d, #ff5277);
-    color: white;
-    padding: 20px;
+html{
+    scroll-behavior:smooth;
 }
 
-.heart {
-    position: absolute;
-    bottom: -50px;
-    animation: float 6s linear infinite;
-    pointer-events: none;
+body{
+    background:#140b20;
+    color:white;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
 }
 
-@keyframes float {
-    0% {
-        transform: translateY(0) rotate(0);
-        opacity: 0;
+/* BACKGROUND */
+
+.background{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background:
+    radial-gradient(circle at 20% 20%,#70254f,transparent 40%),
+    radial-gradient(circle at 80% 80%,#48236c,transparent 40%),
+    linear-gradient(135deg,#10091c,#32132e);
+}
+
+.stars{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+}
+
+.star{
+    position:absolute;
+    background:white;
+    width:3px;
+    height:3px;
+    border-radius:50%;
+    animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.2;transform:scale(.7)}
+    to{opacity:1;transform:scale(1.5)}
+}
+
+/* HEART ANIMATION */
+
+.heart{
+    position:fixed;
+    bottom:-30px;
+    font-size:20px;
+    animation:float 8s linear forwards;
+    pointer-events:none;
+    z-index:5;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(0);
+        opacity:0;
     }
-    20% { opacity: 1; }
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
+    20%{opacity:1}
+    100%{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
     }
 }
 
-.card {
-    width: 100%;
-    max-width: 390px;
-    padding: 35px 24px;
-    text-align: center;
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.3);
-    border-radius: 30px;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 15px 50px #0005;
-    animation: appear 1s ease;
-    z-index: 2;
+/* NAVBAR */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 7%;
+    position:relative;
+    z-index:3;
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: scale(0.8);
+.logo{
+    color:#ffafd2;
+    font-size:17px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:15px;
+    font-size:12px;
+}
+
+/* HERO SECTION */
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px 15px;
+    position:relative;
+    z-index:2;
+}
+
+.hero-content{
+    max-width:750px;
+}
+
+.angel{
+    font-size:100px;
+    display:block;
+    animation:bounce 3s infinite ease-in-out;
+    filter:drop-shadow(0 0 20px pink);
+}
+
+@keyframes bounce{
+    50%{transform:translateY(-15px)}
+}
+
+.hero h1{
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(60px,12vw,105px);
+    color:#ffb6d5;
+    text-shadow:0 0 30px #ff6bb0;
+    margin:15px 0;
+}
+
+.hero p{
+    color:#f4d8e8;
+    font-size:16px;
+    line-height:2;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 28px;
+    margin-top:25px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(45deg,#ff91c8,#d8a5ff);
+    color:#36142e;
+    font-weight:bold;
+    cursor:pointer;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.07);
+    box-shadow:0 0 25px #ff91c8;
+}
+
+/* COMMON SECTIONS */
+
+section{
+    padding:85px 7%;
+    position:relative;
+    z-index:2;
+}
+
+.heading{
+    text-align:center;
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(35px,7vw,55px);
+    color:#ffb6d5;
+    margin-bottom:15px;
+}
+
+.subheading{
+    text-align:center;
+    color:#d9baca;
+    line-height:1.8;
+    margin-bottom:40px;
+}
+
+/* INTRO */
+
+.intro{
+    max-width:750px;
+    margin:auto;
+    padding:35px;
+    border:1px solid #ffffff30;
+    background:#ffffff0d;
+    border-radius:25px;
+    text-align:center;
+    backdrop-filter:blur(12px);
+}
+
+.intro p{
+    line-height:2.2;
+    font-size:17px;
+    color:#ffe6f1;
+}
+
+.intro span{
+    color:#ff9fcb;
+}
+
+/* SHAYARI */
+
+.shayari-container{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+    max-width:950px;
+    margin:auto;
+}
+
+.shayari{
+    padding:30px 20px;
+    text-align:center;
+    background:#ffffff0d;
+    border:1px solid #ffffff25;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    transition:.4s;
+}
+
+.shayari:hover{
+    transform:translateY(-8px);
+    border-color:#ff9fcb;
+    box-shadow:0 10px 30px #ff9fcb22;
+}
+
+.shayari .emoji{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.shayari p{
+    font-size:16px;
+    line-height:2.2;
+    color:#ffe7f1;
+}
+
+/* LETTER */
+
+.letter-section{
+    text-align:center;
+}
+
+.envelope{
+    max-width:350px;
+    margin:30px auto;
+    padding:40px 20px;
+    border-radius:15px;
+    background:linear-gradient(135deg,#a83f75,#542044);
+    border:1px solid #ffb6d5;
+    cursor:pointer;
+    transition:.5s;
+    box-shadow:0 15px 40px #0005;
+}
+
+.envelope:hover{
+    transform:translateY(-8px);
+}
+
+.envelope .icon{
+    font-size:65px;
+}
+
+.envelope h3{
+    font-family:'Dancing Script',cursive;
+    font-size:32px;
+    margin-top:15px;
+    color:#ffe0ed;
+}
+
+.letter-content{
+    display:none;
+    max-width:650px;
+    margin:30px auto;
+    padding:30px;
+    border-radius:20px;
+    background:#fff0f6;
+    color:#652849;
+    text-align:left;
+    line-height:2;
+    animation:appear 1s;
+}
+
+.letter-content h2{
+    text-align:center;
+    color:#ae4e7b;
+    margin-bottom:20px;
+}
+
+.letter-content p{
+    margin-bottom:15px;
+}
+
+@keyframes appear{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+/* SPECIAL REASONS */
+
+.reasons{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    max-width:950px;
+    margin:auto;
+}
+
+.reason{
+    padding:25px 15px;
+    border:1px solid #ffffff25;
+    background:#ffffff0d;
+    border-radius:20px;
+    text-align:center;
+    transition:.3s;
+}
+
+.reason:hover{
+    transform:scale(1.04);
+    background:#ffffff18;
+}
+
+.reason span{
+    font-size:40px;
+    display:block;
+    margin-bottom:15px;
+}
+
+.reason p{
+    color:#f6ddea;
+    line-height:1.8;
+}
+
+/* FINAL MESSAGE */
+
+.final{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+    padding:45px 25px;
+    background:#ffffff0c;
+    border:1px solid #ffffff30;
+    border-radius:30px;
+}
+
+.final .big-heart{
+    font-size:65px;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    50%{transform:scale(1.2)}
+}
+
+.final h2{
+    font-family:'Dancing Script',cursive;
+    font-size:50px;
+    color:#ffb4d4;
+    margin:20px 0;
+}
+
+.final p{
+    line-height:2.2;
+    color:#f6ddea;
+}
+
+.final-message{
+    display:none;
+    margin-top:25px;
+    color:#ffb6d5;
+    font-size:18px;
+    line-height:2;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:35px 15px;
+    color:#c7a8bc;
+    font-size:12px;
+    position:relative;
+    z-index:2;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:650px){
+
+    nav{
+        padding:18px 5%;
     }
-    to {
-        opacity: 1;
-        transform: scale(1);
+
+    nav a{
+        font-size:10px;
+        margin-left:7px;
+    }
+
+    .shayari-container{
+        grid-template-columns:1fr;
+    }
+
+    .reasons{
+        grid-template-columns:1fr 1fr;
+    }
+
+    section{
+        padding:65px 5%;
+    }
+
+    .hero p{
+        font-size:14px;
     }
 }
 
-.bigheart {
-    font-size: 75px;
-    animation: beat 1s infinite;
-}
-
-@keyframes beat {
-    50% { transform: scale(1.18); }
-}
-
-h1 {
-    font-size: 38px;
-    color: #ffd5e4;
-    margin: 15px 0;
-    text-shadow: 0 0 20px #ff9bbb;
-}
-
-h2 {
-    font-size: 24px;
-    margin: 15px 0;
-}
-
-p {
-    font-size: 16px;
-    line-height: 1.8;
-    margin: 15px 0;
-}
-
-button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 30px;
-    margin-top: 12px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.yes {
-    background: #fff0f6;
-    color: #d51c62;
-}
-
-.yes:hover {
-    transform: scale(1.05);
-    background: white;
-}
-
-.no {
-    background: #ffffff20;
-    border: 1px solid #ffffff80;
-    color: white;
-}
-
-#message {
-    display: none;
-    animation: appear 0.6s ease;
-}
-
-.footer {
-    font-size: 12px;
-    opacity: 0.8;
-    margin-top: 20px;
+@media(max-width:380px){
+    .reasons{
+        grid-template-columns:1fr;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
+<div class="background"></div>
+<div class="stars" id="stars"></div>
 
-    <div class="bigheart">❤️</div>
+<!-- NAVBAR -->
 
-    <h1>I LOVE YOU</h1>
+<nav>
+    <div class="logo">♡ ANISHA ♡</div>
 
-    <h2>SWEETY 🥹💕</h2>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#shayari">Shayari</a>
+        <a href="#letter">Letter</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+    <span class="angel">👼🏻</span>
+
+    <h1>Dear Anisha</h1>
 
     <p>
-        Sweety, mujhe tumse ek baat kehni hai... 💌
-        <br><br>
-        <b>I LOVE YOU SO MUCH! ❤️</b>
-        <br><br>
-        Tum mere liye bahut special ho.
-        Dil ki baat aur chhupani nahi thi,
-        isliye aaj seedha keh diya. 🌹
-        <br><br>
-        <b>Will you accept my love? 💖</b>
+        Welcome to your little magical world. ✨
+        <br>
+        Aaj kuch special hai sirf aapke liye.
+        <br>
+        Kuch alfaaz, kuch feelings aur dher saari duayein.
     </p>
 
-    <button class="yes" onclick="accept()">
-        YES ❤️🥹
+    <a href="#letter" class="btn">
+        Open Your Surprise 💌
+    </a>
+
+</div>
+
+</section>
+
+<!-- INTRO -->
+
+<section>
+
+<div class="intro">
+
+    <h2 class="heading">A Little Thought 🌷</h2>
+
+    <p>
+        Kabhi kabhi kuch log bina kisi wajah ke
+        special lagne lagte hain.
+
+        Unki chhoti si smile bhi din ko achha bana deti hai.
+
+        Aur kuch naam aise hote hain jinhe dekhkar
+        chehre par apne aap muskaan aa jaati hai.
+
+        <br><br>
+
+        <span>Anisha, ye chhoti si website aapke liye hai.</span>
+
+        Bas ek koshish hai aapko special feel karane ki. 💗
+    </p>
+
+</div>
+
+</section>
+
+<!-- SHAYARI -->
+
+<section id="shayari">
+
+    <h2 class="heading">Kuch Alfaaz Aapke Naam 🌙</h2>
+
+    <p class="subheading">
+        Dil ki kuch baatein, khoobsurat se lafzon mein.
+    </p>
+
+    <div class="shayari-container">
+
+        <div class="shayari">
+            <div class="emoji">🌹</div>
+            <p>
+                Chand se roshni udhaar nahi maangi,
+                sitaron se koi bahaar nahi maangi.
+
+                Bas aap hamesha muskurate raho,
+                rab se isse badi dua nahi maangi.
+            </p>
+        </div>
+
+        <div class="shayari">
+            <div class="emoji">🦋</div>
+            <p>
+                Aapki muskaan mein ek alag si baat hai,
+                jaise andheri raat mein chaand ka saath hai.
+
+                Khushiyon se bhari rahe aapki zindagi,
+                bas dil se yahi ek fariyaad hai.
+            </p>
+        </div>
+
+        <div class="shayari">
+            <div class="emoji">🌸</div>
+            <p>
+                Phoolon jaisi khushboo bani rahe,
+                aankhon mein sapne saje rahein.
+
+                Har mod par khushi mile aapko,
+                aur hothon par muskaan rahe.
+            </p>
+        </div>
+
+        <div class="shayari">
+            <div class="emoji">💗</div>
+            <p>
+                Na koi shikayat, na koi farmaish,
+                bas dil mein ek chhoti si khwahish.
+
+                Aapki duniya khushiyon se bhari rahe,
+                aur poori ho har ek guzarish.
+            </p>
+        </div>
+
+        <div class="shayari">
+            <div class="emoji">✨</div>
+            <p>
+                Sitare bhi aasmaan mein khoobsurat lagte hain,
+                kuch khwaab aankhon mein zaroorat lagte hain.
+
+                Aap hamesha aage badhte rahiye,
+                aapke sapne hi aapki haqeeqat bante hain.
+            </p>
+        </div>
+
+        <div class="shayari">
+            <div class="emoji">🕊️</div>
+            <p>
+                Har subah ek nayi umeed laaye,
+                har shaam sukoon de jaaye.
+
+                Aapke hisse mein itni khushiyan aayein,
+                ki har din ek khoobsurat yaad ban jaaye.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LETTER -->
+
+<section id="letter" class="letter-section">
+
+    <h2 class="heading">A Letter For You 💌</h2>
+
+    <p class="subheading">
+        Is envelope par click kijiye.
+        Andar aapke liye ek special message hai.
+    </p>
+
+    <div class="envelope" onclick="openLetter()">
+
+        <div class="icon">💌</div>
+
+        <h3>For My Angel</h3>
+
+        <p>Tap to open ♡</p>
+
+    </div>
+
+    <div class="letter-content" id="letterContent">
+
+        <h2>Dear Anisha ❤️</h2>
+
+        <p>
+            Sabse pehle toh ye kehna chahta hoon
+            ki aap hamesha aise hi muskurate rahiye.
+        </p>
+
+        <p>
+            Zindagi mein har din ek jaisa nahi hota.
+            Kabhi achhe pal aate hain aur kabhi thodi
+            mushkilein bhi saamne aati hain.
+
+            Lekin main chahta hoon ki aap kabhi
+            apne aap par bharosa na khoye.
+        </p>
+
+        <p>
+            Aapke sapne bahut khoobsurat hon,
+            aapki mehnat rang laaye,
+            aur aapko woh sab mile
+            jiske liye aapne kabhi dil se dua ki ho.
+        </p>
+
+        <p>
+            Kabhi apni value kisi aur ke words se
+            decide mat karna.
+
+            Aap apni jagah special hain,
+            aur aapki apni ek alag pehchaan hai.
+        </p>
+
+        <p>
+            Ye website shayad duniya ki sabse badi
+            gift nahi hai, lekin ise banane ke peeche
+            ek pyaara sa thought zaroor hai.
+
+            Aapke chehre par ek smile laane ka.
+        </p>
+
+        <p>
+            So keep smiling, keep growing
+            and keep shining.
+        </p>
+
+        <h3 style="text-align:right;color:#b44f7e">
+            With lots of good wishes ♡
+        </h3>
+
+    </div>
+
+</section>
+
+<!-- REASONS -->
+
+<section>
+
+    <h2 class="heading">6 Little Wishes For You 💖</h2>
+
+    <p class="subheading">
+        Kuch baatein jo main dil se chahta hoon.
+    </p>
+
+    <div class="reasons">
+
+        <div class="reason">
+            <span>🌻</span>
+            <p>
+                Aapki smile kabhi kam na ho.
+            </p>
+        </div>
+
+        <div class="reason">
+            <span>🌙</span>
+            <p>
+                Aapke har sapne poore hon.
+            </p>
+        </div>
+
+        <div class="reason">
+            <span>🦋</span>
+            <p>
+                Aap har din khud ko behtar banayein.
+            </p>
+        </div>
+
+        <div class="reason">
+            <span>🌹</span>
+            <p>
+                Aapko hamesha izzat aur pyaar mile.
+            </p>
+        </div>
+
+        <div class="reason">
+            <span>⭐</span>
+            <p>
+                Aapki zindagi roshan rahe.
+            </p>
+        </div>
+
+        <div class="reason">
+            <span>💗</span>
+            <p>
+                Aap hamesha khush rahein.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FINAL SURPRISE -->
+
+<section>
+
+<div class="final">
+
+    <div class="big-heart">💗</div>
+
+    <h2>My Dear Anisha</h2>
+
+    <p>
+        Kuch log zindagi mein ek khoobsurat ehsaas
+        lekar aate hain.
+
+        Aur unke liye kuch likhne ka mann
+        apne aap karne lagta hai.
+
+        <br><br>
+
+        Aapke liye meri bas itni si dua hai:
+
+        <br>
+
+        Aap jahan bhi rahein,
+        khush rahein.
+
+        Aap jo bhi chahein,
+        use paane ki himmat rakhein.
+
+        Aur kabhi apni khoobsurat smile
+        khona mat.
+    </p>
+
+    <button class="btn" onclick="finalSurprise()">
+        One Last Surprise 🎁
     </button>
 
-    <button class="no" onclick="think()">
-        Let Me Think 💗
-    </button>
+    <div class="final-message" id="finalMessage">
 
-    <div id="message"></div>
+        <h2>You're Special! 👼🏻</h2>
 
-    <div class="footer">
-        Made with lots of love ❤️ Just for Sweety
+        Anisha, this little universe
+        was created just for you.
+
+        <br><br>
+
+        No matter how ordinary a day feels,
+        I hope you always find a reason to smile.
+
+        <br><br>
+
+        Stay happy. Stay blessed.
+        Keep shining, Angel! 💖
+
+        <br><br>
+
+        <span style="font-size:30px">🌹💗✨</span>
+
     </div>
 
 </div>
 
+</section>
+
+<footer>
+
+    <p>Made with love and lots of good wishes 💗</p>
+
+    <br>
+
+    <p>Specially for Anisha 👼🏻</p>
+
+    <br>
+
+    <p>Forever keep smiling ♡</p>
+
+</footer>
+
 <script>
-const hearts = ["❤️", "💖", "💕", "💗", "💘", "🌹"];
 
-function createHeart() {
-    const h = document.createElement("div");
-    h.className = "heart";
-    h.textContent = hearts[
-        Math.floor(Math.random() * hearts.length)
-    ];
+/* CREATE STARS */
 
-    h.style.left = Math.random() * 100 + "vw";
-    h.style.fontSize = (18 + Math.random() * 25) + "px";
-    h.style.animationDuration = (4 + Math.random() * 5) + "s";
+const stars = document.getElementById("stars");
 
-    document.body.appendChild(h);
-    setTimeout(() => h.remove(), 9000);
+for(let i=0;i<100;i++){
+
+    let star = document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left = Math.random()*100+"%";
+
+    star.style.top = Math.random()*100+"%";
+
+    star.style.animationDelay = Math.random()*4+"s";
+
+    star.style.animationDuration =
+    (2+Math.random()*4)+"s";
+
+    stars.appendChild(star);
+
 }
 
-setInterval(createHeart, 300);
+/* FLOATING HEARTS */
 
-function accept() {
-    const msg = document.getElementById("message");
-    msg.style.display = "block";
-    msg.innerHTML = `
-        <h2>OMG SWEETY!! 🥹❤️</h2>
-        <p>
-        You just made my day! 💖🌹
-        <br><br>
-        I hope we make beautiful memories together.
-        Thank you for giving my feelings a chance. 🫶
-        <br><br>
-        <span style="font-size:35px">❤️💋💕</span>
-        </p>
-    `;
+function createHeart(){
 
-    for (let i = 0; i < 30; i++) {
-        setTimeout(createHeart, i * 100);
+    let heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const symbols = ["💗","💕","♡","💖","✨"];
+
+    heart.innerHTML =
+    symbols[Math.floor(Math.random()*symbols.length)];
+
+    heart.style.left = Math.random()*100+"vw";
+
+    heart.style.animationDuration =
+    (5+Math.random()*6)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },11000);
+
+}
+
+setInterval(createHeart,600);
+
+/* OPEN LETTER */
+
+let letterOpened = false;
+
+function openLetter(){
+
+    const letter =
+    document.getElementById("letterContent");
+
+    if(!letterOpened){
+
+        letter.style.display = "block";
+
+        letterOpened = true;
+
+        setTimeout(()=>{
+            letter.scrollIntoView({
+                behavior:"smooth",
+                block:"center"
+            });
+        },200);
+
     }
+
 }
 
-function think() {
-    const msg = document.getElementById("message");
-    msg.style.display = "block";
-    msg.innerHTML = `
-        <h2>Take Your Time, Sweety 🌸</h2>
-        <p>
-        Your feelings matter too. ❤️
-        No pressure, I'll respect your decision. 🫶
-        </p>
-    `;
+/* FINAL SURPRISE */
+
+function finalSurprise(){
+
+    const message =
+    document.getElementById("finalMessage");
+
+    message.style.display = "block";
+
+    for(let i=0;i<25;i++){
+
+        setTimeout(createHeart,i*100);
+
+    }
+
+    document.querySelector(".final").scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+
 }
+
 </script>
 
 </body>
